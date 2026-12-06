@@ -1,0 +1,31 @@
+# Práctica evaluable UT4+UT5 · Náutica Bahía
+# Antes de arrancar:  export ALUMNO=apellido   (sin tildes, minúsculas)
+# Puertos del anfitrión (cámbialos si están ocupados):  export HTTP_PORT=8090 HTTPS_PORT=8453 SFTP_PORT=2222
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: web-${ALUMNO:-alumno}
+    ports:
+      - "${HTTP_PORT:-8090}:80"
+      - "${HTTPS_PORT:-8453}:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./nginx/auth:/etc/nginx/auth:ro
+      - ./sites/nautica:/var/www/nautica:ro
+      - ./sites/tienda:/var/www/tienda:ro
+      - ./logs:/var/log/nginx
+
+  sftp:
+    image: atmoz/sftp:latest
+    container_name: sftp-${ALUMNO:-alumno}
+    ports:
+      - "${SFTP_PORT:-2222}:22"
+    volumes:
+      - ./ssh-keys/deploy_key.pub:/home/webnautica/.ssh/keys/deploy_key.pub:ro
+      - ./ssh-keys/deploy_key.pub:/home/webtienda/.ssh/keys/deploy_key.pub:ro
+      # Cada usuario solo ve su carpeta "web", que es la misma que sirve Nginx
+      - ./sites/nautica:/home/webnautica/web
+      - ./sites/tienda:/home/webtienda/web
+    # usuario:contraseña:uid  (contraseña vacía = solo clave SSH)
+    command: webnautica::1001 webtienda::1002

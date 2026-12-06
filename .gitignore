@@ -1,0 +1,7 @@
+# Nunca al repositorio: claves privadas, certificados con clave, contraseñas
+ssh-keys/deploy_key
+ssh-keys/*_key
+nginx/certs/*.key
+nginx/auth/htpasswd
+logs/*.log
+*.pem

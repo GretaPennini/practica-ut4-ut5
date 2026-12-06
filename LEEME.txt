@@ -1,0 +1,6 @@
+Proyecto de partida de la práctica evaluable UT4+UT5.
+  1) export ALUMNO=apellido
+  2) export HTTP_PORT=8090 HTTPS_PORT=8453 SFTP_PORT=2222   (cambia los que estén ocupados)
+  3) docker compose up -d
+  4) curl -H "Host: nautica.local" http://localhost:$HTTP_PORT/
+Sigue el enunciado en PDF. En Linux, si el contenedor SFTP no puede escribir en sites/, ejecuta: chmod -R a+rwX sites
